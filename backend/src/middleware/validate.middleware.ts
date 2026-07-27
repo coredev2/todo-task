@@ -18,19 +18,18 @@ export const validate =
     next();
   };
 
-export const validateQuery =
-  (schema: z.ZodType) => (req: Request, res: Response, next: NextFunction) => {
+export const validateQuery = (schema: z.ZodType) =>
+  (req: Request, res: Response, next: NextFunction) => {
     const result = schema.safeParse(req.query);
 
     if (!result.success) {
-      const errors = z.treeifyError(result.error);
-
       return res.status(400).json({
         message: "Invalid query parameters",
-        errors: errors.errors,
+        errors: result.error,
       });
     }
 
-    req.query = result.data as any;
+    Object.assign(req.query, result.data);
+
     next();
   };
