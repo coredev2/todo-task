@@ -6,18 +6,18 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses = {
-  primary: 'bg-blue-600 hover:bg-blue-700 text-white',
-  secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-800',
-  danger: 'bg-red-600 hover:bg-red-700 text-white',
+  primary: 'bg-ink text-paper hover:bg-accent',
+  secondary: 'bg-transparent text-ink border border-hairline hover:border-ink',
+  danger: 'bg-transparent text-priority-high border border-priority-high hover:bg-priority-high hover:text-paper',
 };
 
-const Button = ({ isLoading, variant = 'primary', children, disabled, ...rest }: ButtonProps) => (
+const Button = ({ isLoading, variant = 'primary', children, disabled, className = '', ...rest }: ButtonProps) => (
   <button
     disabled={disabled || isLoading}
-    className={`px-4 py-2 rounded-md font-medium transition disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]}`}
+    className={`px-4 py-2.5 font-display font-medium text-sm tracking-wide transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed ${variantClasses[variant]} ${className}`}
     {...rest}
   >
-    {isLoading ? 'Loading...' : children}
+    {isLoading ? 'Working…' : children}
   </button>
 );
 
