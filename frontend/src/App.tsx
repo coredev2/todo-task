@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import DashboardPage from './pages/DashboardPage';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 
 const App = () => {
@@ -12,7 +13,7 @@ const App = () => {
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <div>Dashboard placeholder — tasks go here</div>
+            <DashboardPage />
           </ProtectedRoute>
         }
       />
