@@ -12,3 +12,29 @@ export interface Task {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface TaskFormData {
+  title: string;
+  description: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  dueDate: string;
+}
+
+export interface TaskFilters {
+  search?: string;
+  status?: TaskStatus | '';
+  priority?: TaskPriority | '';
+  page?: number;
+  limit?: number;
+}
+
+export interface PaginatedTasks {
+  tasks: Task[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
